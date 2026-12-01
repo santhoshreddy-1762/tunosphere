@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TuneSphere - Smart Music Streaming Platform</title>
+
+    <meta name="description" content="TuneSphere is a smart music streaming platform where students can discover songs, explore music based on moods, create playlists and enjoy their favorite music.">
+
+    <meta name="keywords" content="TuneSphere, Music Streaming, Songs, Playlists, Mood Music, Student Music Platform">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="logo">🎵 TuneSphere</h2>
+
+        <nav>
+            <a href="#home">🏠 Home</a>
+            <a href="#search">🔍 Search</a>
+            <a href="#mood">😊 Mood Music</a>
+            <a href="#musicTimer">⏰ Sleep Timer</a>
+            <a href="#playlists">🎶 My Playlists</a>
+            <a href="#favorites">❤️ Favorites</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h2>Welcome to TuneSphere 🎧</h2>
+                <p>Your music, your mood, your world.</p>
+            </div>
+
+            <div class="profile">
+                <a href="login.html">Login</a>
+                |
+                <a href="register.html">Register</a>
+            </div>
+
+        </header>
+
+
+        <!-- Home Section -->
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <h1>Feel Every Beat 🎵</h1>
+
+                <p>
+                    Discover music based on your mood and enjoy
+                    your favorite songs with TuneSphere.
+                    Experience music like never before.
+                </p>
+
+                <a href="#mood" class="hero-btn">
+                    Explore Music
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search Section -->
+        <section id="search" class="content-section">
+
+            <h2>🔍 Search Music</h2>
+
+            <p>Find your favorite songs, artists and languages.</p>
+
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search songs, artists or languages..."
+                    oninput="searchSongs()"
+                >
+
+                <button onclick="searchSongs()">
+                    Search
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Mood Section -->
+        <section id="mood" class="content-section">
+
+            <h2>🎭 Music Based on Your Mood</h2>
+
+            <p>
+                Select your mood and discover music that matches
+                how you feel.
+            </p>
+
+            <div class="mood-buttons">
+
+                <button onclick="filterMood('All')">
+                    All Songs
+                </button>
+
+                <button onclick="filterMood('Happy')">
+                    😊 Happy
+                </button>
+
+                <button onclick="filterMood('Sad')">
+                    😢 Sad
+                </button>
+
+                <button onclick="filterMood('Relaxed')">
+                    😌 Relaxed
+                </button>
+
+                <button onclick="filterMood('Energetic')">
+                    ⚡ Energetic
+                </button>
+
+                <button onclick="filterMood('Romantic')">
+                    ❤️ Romantic
+                </button>
+
+                <button onclick="filterMood('Devotional')">
+                    🙏 Devotional
+                </button>
+
+            </div>
+
+
+            <!-- Dynamic Song Container -->
+            <div id="songContainer" class="song-container">
+
+                <!-- Songs will be displayed using app.js -->
+
+            </div>
+
+        </section>
+
+
+        <!-- Music Sleep Timer -->
+        <section id="musicTimer" class="focus-section">
+
+            <h2>⏰ Music Sleep Timer</h2>
+
+            <p>
+                Set a time and enjoy your favorite music.
+                TuneSphere will stop playing automatically
+                when the timer ends.
+            </p>
+
+            <div class="focus-box">
+
+                <h1 id="musicTimerDisplay">
+                    00:00
+                </h1>
+
+                <label for="musicTime">
+                    Choose Music Duration
+                </label>
+
+                <select id="musicTime">
+
+                    <option value="300">5 Minutes</option>
+                    <option value="600">10 Minutes</option>
+                    <option value="900">15 Minutes</option>
+                    <option value="1800">30 Minutes</option>
+                    <option value="2700">45 Minutes</option>
+                    <option value="3600">60 Minutes</option>
+
+                </select>
+
+                <br><br>
+
+                <div class="timer-buttons">
+
+                    <button onclick="startMusicTimer()">
+                        ▶ Start Timer
+                    </button>
+
+                    <button onclick="pauseMusicTimer()">
+                        ⏸ Pause
+                    </button>
+
+                    <button onclick="resetMusicTimer()">
+                        ↻ Reset
+                    </button>
+
+                </div>
+
+                <p id="musicTimerMessage">
+                    Select a duration to start your music timer.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Playlists Section -->
+        <section id="playlists" class="content-section">
+
+            <h2>🎶 My Playlists</h2>
+
+            <p>
+                Create your own playlists and organize
+                your favorite music.
+            </p>
+
+            <div class="playlist-create">
+
+                <input
+                    type="text"
+                    id="playlistName"
+                    placeholder="Enter playlist name"
+                >
+
+                <button onclick="createPlaylist()">
+                    + Create Playlist
+                </button>
+
+            </div>
+
+            <div id="playlistContainer">
+
+                <!-- Playlists will be displayed using app.js -->
+
+            </div>
+
+        </section>
+
+
+        <!-- Favorites Section -->
+        <section id="favorites" class="content-section">
+
+            <h2>❤️ Favorite Songs</h2>
+
+            <p>
+                All your favorite songs are saved here.
+            </p>
+
+            <div id="favoriteContainer" class="song-container">
+
+                <!-- Favorite songs will be displayed using app.js -->
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <h2>🎵 TuneSphere</h2>
+
+            <p>
+                Your music, your mood, your world.
+                Enjoy every beat and every moment.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+                <a href="#mood">Music</a>
+                <a href="#playlists">Playlists</a>
+                <a href="#favorites">Favorites</a>
+
+            </div>
+
+            <p>
+                © 2026 TuneSphere. All Rights Reserved.
+            </p>
+
+            <p>
+                Stay Connected With Music ❤️
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Bottom Music Player -->
+    <div class="music-player">
+
+
+        <!-- Song Information -->
+        <div class="song-info">
+
+            <div class="player-song-icon">
+                🎵
+            </div>
+
+            <div class="player-song-details">
+
+                <h4 id="currentTitle">
+                    Select a Song
+                </h4>
+
+                <p id="currentArtist">
+                    TuneSphere
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+
+            <div class="player-buttons">
+
+                <button
+                    onclick="previousSong()"
+                    title="Previous Song"
+                >
+                    ⏮
+                </button>
+
+                <button
+                    onclick="togglePlay()"
+                    id="playButton"
+                    title="Play or Pause"
+                >
+                    ▶
+                </button>
+
+                <button
+                    onclick="nextSong()"
+                    title="Next Song"
+                >
+                    ⏭
+                </button>
+
+            </div>
+
+
+            <!-- Progress Bar -->
+            <div class="progress-area">
+
+                <span id="currentTime">
+                    0:00
+                </span>
+
+                <input
+                    type="range"
+                    id="progress"
+                    value="0"
+                    min="0"
+                    max="100"
+                >
+
+                <span id="duration">
+                    0:00
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Volume Control -->
+        <div class="volume-area">
+
+            <label for="volume">
+                🔊
+            </label>
+
+            <input
+                type="range"
+                id="volume"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.7"
+            >
+
+        </div>
+
+
+        <!-- Audio Element -->
+        <audio id="audio"></audio>
+
+    </div>
+
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Supabase Configuration -->
+    <script src="js/supabase.js"></script>
+
+
+    <!-- TuneSphere JavaScript Files -->
+    <script src="js/player.js"></script>
+
+    <script src="js/mood.js"></script>
+
+    <script src="js/focus.js"></script>
+
+    <script src="js/app.js"></script>
+
+    <script src="js/musicTimer.js"></script>
+
+
+    <!-- Authentication -->
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>
